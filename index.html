@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trashicorp | An IBM Company | Formerly Open Source</title>
+    <meta name="description" content="Trashicorp helps organizations understand what happens when you build on the backs of the OSS community then slap a BSL on it because shareholders got hungry.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-500: #737373;
+            --gray-700: #404040;
+            --gray-900: #171717;
+            --trash-green: #00c389;
+            --trash-green-dark: #00a674;
+            --ibm-blue: #0f62fe;
+            --warning-yellow: #fbbf24;
+            --danger-red: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--white);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        /* Announcement Banner */
+        .announcement-banner {
+            background: linear-gradient(90deg, var(--ibm-blue) 0%, #6929c4 100%);
+            color: var(--white);
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .announcement-banner a {
+            color: var(--white);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--black);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--black);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--black);
+            color: var(--black);
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--gray-700);
+        }
+
+        .btn-green {
+            background: var(--trash-green);
+            color: var(--black);
+        }
+
+        .btn-green:hover {
+            background: var(--trash-green-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(180deg, var(--gray-100) 0%, var(--white) 100%);
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--warning-yellow);
+            color: var(--black);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(90deg, var(--trash-green), var(--ibm-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--gray-500);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-image {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* Trusted By */
+        .trusted-by {
+            padding: 60px 40px;
+            text-align: center;
+            background: var(--white);
+        }
+
+        .trusted-by h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gray-500);
+            margin-bottom: 32px;
+        }
+
+        .logo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            max-width: 1000px;
+            margin: 0 auto;
+            opacity: 0.6;
+        }
+
+        .logo-grid span {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gray-500);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 40px;
+            background: var(--gray-900);
+            color: var(--white);
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .features-header h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .features-header p {
+            color: var(--gray-300);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--trash-green);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--gray-300);
+            font-size: 15px;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            padding: 100px 40px;
+            background: var(--white);
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .timeline-header h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .timeline-header p {
+            color: var(--gray-500);
+            font-size: 18px;
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 32px;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .timeline-year {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--trash-green);
+            min-width: 100px;
+        }
+
+        .timeline-content h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: var(--gray-500);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 40px;
+            background: var(--gray-100);
+        }
+
+        .products-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .products-header h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card .product-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .product-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .product-card .tagline {
+            color: var(--gray-500);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .product-card p {
+            color: var(--gray-700);
+            margin-bottom: 20px;
+        }
+
+        .product-card .license-badge {
+            display: inline-block;
+            background: var(--danger-red);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 100px 40px;
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .quote-section blockquote {
+            font-size: 32px;
+            font-style: italic;
+            max-width: 900px;
+            margin: 0 auto 32px;
+            line-height: 1.4;
+        }
+
+        .quote-section cite {
+            color: var(--gray-300);
+            font-style: normal;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, var(--trash-green) 0%, var(--ibm-blue) 100%);
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-section .btn {
+            background: var(--white);
+            color: var(--black);
+            padding: 16px 32px;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: var(--gray-300);
+            padding: 60px 40px 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            margin-top: 16px;
+            color: var(--gray-500);
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: var(--gray-500);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Easter egg hover effect */
+        .product-card:hover .license-badge {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .strikethrough {
+            text-decoration: line-through;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+    <!-- Announcement Banner -->
+    <div class="announcement-banner">
+        Now an IBM Company! Because nothing says "we love open source" like a $6.4B acquisition that changes nothing about the BSL.
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <svg class="logo-icon" viewBox="0 0 50 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Lid handle - small rectangle on top -->
+                <path d="M19 0 L31 0 L31 5 L19 5 Z" fill="#000"/>
+                <!-- Lid - wider bar with slight angle -->
+                <path d="M3 5 L47 5 L45 12 L5 12 Z" fill="#000"/>
+                <!-- Can body left side -->
+                <path d="M5 12 L8 58 L17 58 L14 12 Z" fill="#000"/>
+                <!-- Can body right side -->
+                <path d="M36 12 L33 58 L42 58 L45 12 Z" fill="#000"/>
+                <!-- T horizontal bar (top of T) -->
+                <path d="M14 16 L36 16 L36 24 L14 24 Z" fill="#000"/>
+                <!-- T vertical bar (stem of T) -->
+                <path d="M21 24 L29 24 L28 54 L22 54 Z" fill="#000"/>
+            </svg>
+            Trashicorp
+        </a>
+        <ul class="nav-links">
+            <li><a href="#products">Products</a></li>
+            <li><a href="#timeline">Our Journey</a></li>
+            <li><a href="#features">Why Us?</a></li>
+            <li><a href="https://github.com/opentofu/opentofu" target="_blank">OpenTofu</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="https://github.com/opentofu/opentofu" class="btn btn-primary" target="_blank">Use the Fork Instead</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="hero-badge">BSL 1.1 Licensed (Not Open Source)</span>
+        <h1>The <span class="highlight">Exploitation</span> Cloud</h1>
+        <p>Take a unified approach to hybrid cloud by building on a decade of community contributions, then pull up the ladder behind you when it's time to IPO.</p>
+        <div class="hero-cta">
+            <a href="#timeline" class="btn btn-green">See Our Journey</a>
+            <a href="https://github.com/opentofu/opentofu" class="btn btn-outline" target="_blank">Use OpenTofu Instead</a>
+        </div>
+        <div class="hero-image">
+            <div style="text-align: center; padding: 60px;">
+                <div style="font-size: 120px; margin-bottom: 20px;">&#128465; + &#129297;</div>
+                <h3 style="font-size: 28px; margin-bottom: 16px;">Infrastructure as Code*</h3>
+                <p style="color: var(--gray-500);">*Terms and conditions apply. "Code" refers to code you can look at but can't compete with. "Infrastructure" refers to our bank accounts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By -->
+    <section class="trusted-by">
+        <h3>Trusted by organizations with multi-year contracts and no way out</h3>
+        <div class="logo-grid">
+            <span>Walgreens</span>
+            <span>Airbnb</span>
+            <span>Deutsche Bank</span>
+            <span>Samsung</span>
+            <span>Wayfair</span>
+            <span>Autodesk</span>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-header">
+            <h2>Do Cloud Right*</h2>
+            <p>*"Right" means whatever maximizes shareholder value at any given moment</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">&#128176;</div>
+                <h3>Accelerate Vendor Lock-in</h3>
+                <p>Go to market faster with developer self-service. By the time you realize you're dependent on us, it'll be too expensive to leave. That's the dream!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128274;</div>
+                <h3>Optimize Our ROI</h3>
+                <p>We raised $350M in VC funding and they wanted returns. You didn't think all those free tools were actually free, did you? Adorable.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#129520;</div>
+                <h3>Strengthen Our Moat</h3>
+                <p>Warren Buffett said to build a moat around your business. He didn't say how. We got creative. Your migration costs are our moat.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128101;</div>
+                <h3>Community-Built</h3>
+                <p>Thousands of contributors spent years building these tools for free. We gave them mass exposure and mass gratitude. The mass paycheck went to us though.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#127974;</div>
+                <h3>IBM Approved</h3>
+                <p>Acquired by IBM for $6.4B! The same IBM that bought Red Hat for "open source innovation." How's that going? Ask the people they laid off.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128200;</div>
+                <h3>Enterprise Ready</h3>
+                <p>Perfect for enterprises who love paying for things that used to be free. Your procurement team will be thrilled.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline" id="timeline">
+        <div class="timeline-header">
+            <h2>Our Journey to Enrichment</h2>
+            <p>A brief history of building trust, then cashing it in</p>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-content">
+                    <h3>The Humble Beginning</h3>
+                    <p>Mitchell Hashimoto creates Vagrant. Open source ethos! Community love! This is what tech should be!</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2014</div>
+                <div class="timeline-content">
+                    <h3>Terraform is Born</h3>
+                    <p>Infrastructure as Code goes mainstream. Thousands of contributors help build something amazing. MPL-2.0 forever!</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2014-2023</div>
+                <div class="timeline-content">
+                    <h3>The Trust-Building Phase</h3>
+                    <p>Community contributes millions of lines of code. Providers, modules, documentation. HashiCorp becomes synonymous with IaC. Everyone's happy!</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Aug 2023</div>
+                <div class="timeline-content">
+                    <h3>The Rug Pull</h3>
+                    <p>Surprise license change! Blog post goes live on a Friday afternoon. Classic move. Thanks for a decade of contributions, we'll take it from here.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Sep 2023</div>
+                <div class="timeline-content">
+                    <h3>OpenTofu is Born</h3>
+                    <p>Community says "lol no" and forks Terraform. Linux Foundation steps in. The real open source lives on. Oops.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Apr 2024</div>
+                <div class="timeline-content">
+                    <h3>IBM Swoops In</h3>
+                    <p>$6.4 BILLION acquisition! IBM needed another thing to put on a PowerPoint slide about "hybrid cloud." We needed an exit. A match made in corporate heaven.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2024-Now</div>
+                <div class="timeline-content">
+                    <h3>Business as Usual</h3>
+                    <p>Nothing changes. Synergies are leveraged. Quarterly earnings calls happen. The community moved on. OpenTofu thrives. Circle of life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="products-header">
+            <h2>Our Product Suite</h2>
+            <p style="color: var(--gray-500);">Previously open source, now "source available" (not the same thing)</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-icon" style="background: #844fba;">&#127760;</div>
+                <h3>Terraform</h3>
+                <div class="tagline"><span class="strikethrough">MPL-2.0</span> BSL 1.1</div>
+                <p>Infrastructure as Code that millions learned to depend on. We're like the dealer who gives you the first hit free. Except the first 9 years were free. Now pay up.</p>
+                <span class="license-badge">NOT OPEN SOURCE</span>
+            </div>
+            <div class="product-card">
+                <div class="product-icon" style="background: #ffcf25; color: #000;">&#128272;</div>
+                <h3>Vault</h3>
+                <div class="tagline"><span class="strikethrough">MPL-2.0</span> BSL 1.1</div>
+                <p>Secrets management for the modern enterprise. We'll keep your secrets safe. Our secret? We were always going to monetize this.</p>
+                <span class="license-badge">NOT OPEN SOURCE</span>
+            </div>
+            <div class="product-card">
+                <div class="product-icon" style="background: #dc477d;">&#128279;</div>
+                <h3>Consul</h3>
+                <div class="tagline"><span class="strikethrough">MPL-2.0</span> BSL 1.1</div>
+                <p>Service mesh and service discovery. Connect your services seamlessly! Disconnect from the illusion that corporations have principles.</p>
+                <span class="license-badge">NOT OPEN SOURCE</span>
+            </div>
+            <div class="product-card">
+                <div class="product-icon" style="background: #00bc7f;">&#128230;</div>
+                <h3>Nomad</h3>
+                <div class="tagline"><span class="strikethrough">MPL-2.0</span> BSL 1.1</div>
+                <p>Workload orchestration made simple. Like Kubernetes but you didn't learn Kubernetes so now you're stuck with us. We respect that kind of commitment.</p>
+                <span class="license-badge">NOT OPEN SOURCE</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <blockquote>
+            "We remain committed to the community and the values that got us here."
+        </blockquote>
+        <cite>- Every company's PR team after the decisions are already made</cite>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Do Cloud Right?</h2>
+        <p>Just use OpenTofu and actually support open source.</p>
+        <a href="https://github.com/opentofu/opentofu" class="btn" target="_blank">Check Out OpenTofu</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo" style="color: white; font-size: 20px;">
+                    <svg width="30" height="40" viewBox="0 0 50 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Lid handle -->
+                        <path d="M19 0 L31 0 L31 5 L19 5 Z" fill="#fff"/>
+                        <!-- Lid -->
+                        <path d="M3 5 L47 5 L45 12 L5 12 Z" fill="#fff"/>
+                        <!-- Can body left side -->
+                        <path d="M5 12 L8 58 L17 58 L14 12 Z" fill="#fff"/>
+                        <!-- Can body right side -->
+                        <path d="M36 12 L33 58 L42 58 L45 12 Z" fill="#fff"/>
+                        <!-- T horizontal bar -->
+                        <path d="M14 16 L36 16 L36 24 L14 24 Z" fill="#fff"/>
+                        <!-- T vertical bar -->
+                        <path d="M21 24 L29 24 L28 54 L22 54 Z" fill="#fff"/>
+                    </svg>
+                    Trashicorp
+                </div>
+                <p>This is a parody website. HashiCorp, Terraform, Vault, Consul, and Nomad are trademarks of HashiCorp (an IBM Company). This site is not affiliated with HashiCorp or IBM. It exists to provide commentary on the BSL license change and its impact on the open source community.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Terraform</a></li>
+                    <li><a href="#">Vault</a></li>
+                    <li><a href="#">Consul</a></li>
+                    <li><a href="#">Nomad</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Alternatives</h4>
+                <ul>
+                    <li><a href="https://github.com/opentofu/opentofu" target="_blank">OpenTofu</a></li>
+                    <li><a href="https://www.pulumi.com/" target="_blank">Pulumi</a></li>
+                    <li><a href="https://crossplane.io/" target="_blank">Crossplane</a></li>
+                    <li><a href="https://github.com/ansible/ansible" target="_blank">Ansible</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://www.hashicorp.com/license-faq" target="_blank">License FAQ</a></li>
+                    <li><a href="https://opentofu.org/manifesto/" target="_blank">OpenTofu Manifesto</a></li>
+                    <li><a href="https://opensource.org/" target="_blank">Open Source Initiative</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>This site is satirical commentary protected under fair use. If you're a lawyer from IBM, hi! We're just having fun here.</p>
+            <p style="margin-top: 12px;">Built with love for the open source community. Unlike some companies we could mention.</p>
+        </div>
+    </footer>
+</body>
+</html>
